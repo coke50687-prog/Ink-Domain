@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ink_domain:item/ink_fan_closed"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "ink_domain:item/ink_fan_closed",
+  "overrides": [
+    {
+      "predicate": {
+        "ink_domain:open": 1
+      },
+      "model": "ink_domain:item/ink_fan_open"
+    }
+  ]
+}
