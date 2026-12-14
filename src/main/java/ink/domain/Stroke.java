@@ -5,7 +5,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.sounds.*;
 import static java.lang.Math.*;
@@ -82,6 +82,18 @@ public record Stroke(UUID caster,net.minecraft.resources.ResourceLocation dim,Ve
             float base=(float)max(5,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
             power=base*(s.step==3?1.9f:s.step==2?1.2f:1f)*(1+.06f*max(0,s.stacks));
         }
+        static boolean canHit(ServerPlayer attacker, LivingEntity target) {
+            if (target == attacker || !target.isAlive() || target.isSpectator()
+                    || !target.isAttackable() || attacker.isAlliedTo(target)) return false;
+            if (target instanceof Player other)
+                return !other.isCreative() && attacker.serverLevel().getServer().isPvpAllowed()
+                    && attacker.canHarmPlayer(other);
+            if (!(target instanceof Mob)) return false;
+            if (target instanceof TamableAnimal pet && pet.isTame()) return false;
+            if (target instanceof AbstractHorse horse && horse.isTamed()) return false;
+            return !(target instanceof OwnableEntity owned && owned.getOwnerUUID() != null);
+        }
+
         boolean advance(){
             if(!p.isAlive() || p.isRemoved() || p.level()!=world || ++age>s.duration()) return true;
             if(age>3 && !s.wave()) return true;
@@ -89,8 +101,7 @@ public record Stroke(UUID caster,net.minecraft.resources.ResourceLocation dim,Ve
             Vec3 mid=s.sweep()?s.origin:s.origin.add(s.point(age,0));
             double range=s.sweep()?s.radius()+.4:4.6;
             for(LivingEntity mob:world.getEntitiesOfClass(LivingEntity.class,new AABB(mid,mid).inflate(range))){
-                if(!(mob instanceof Enemy) || mob instanceof Player || !mob.isAlive() || mob.isSpectator()
-                    || p.isAlliedTo(mob) || mob instanceof TamableAnimal pet && pet.isTame() || hit.contains(mob.getUUID()))continue;
+                if(hit.contains(mob.getUUID()) || !canHit(p,mob)) continue;
                 AABB box=mob.getBoundingBox().inflate(s.wyrm()?.49:.28);
                 int count=s.sweep()?16:s.serpent()?4:25;
                 for(int i=0;i<count;i++){
