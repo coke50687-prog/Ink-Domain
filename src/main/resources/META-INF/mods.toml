@@ -3,7 +3,7 @@ loaderVersion="[47,48)"
 license="All Rights Reserved"
 [[mods]]
 modId="ink_domain"
-version="10.0.1"
+version="10.0.2"
 displayName="Ink Domain · 墨境"
 description='''Unfold a painted landscape.'''
 [[dependencies.ink_domain]]

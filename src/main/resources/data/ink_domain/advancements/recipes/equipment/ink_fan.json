@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_wool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:white_wool"
+            ]
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "ink_domain:ink_fan"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_wool",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ink_domain:ink_fan"
+    ]
+  }
+}

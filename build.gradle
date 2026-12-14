@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '6.0.54'
 }
-version = '10.0.1'
+version = '10.0.2'
 group = 'ink.domain'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 minecraft {
